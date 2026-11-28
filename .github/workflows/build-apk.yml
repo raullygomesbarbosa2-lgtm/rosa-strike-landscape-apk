@@ -22,24 +22,24 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.11.1'
       - name: Build APK
         run: gradle --no-daemon assembleDebug
       - name: Keep APK as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Rosa-Strike-APK
+          name: Rosa-Strike-API36-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
       - name: Publish downloadable APK release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
-          name: Rosa Strike Android v1.0.1
+          tag_name: v1.0.2
+          name: Rosa Strike Android v1.0.2 (API 36)
           body: |
             Full-screen landscape Android wrapper for Raully's published Loopit game.
-            Includes the user-provided Rosa character launcher icon.
+            Targets Android 16 (API 36), minimum Android 6.0 (API 23).
             Requires internet access; game content is served by Loopit.
           files: app/build/outputs/apk/debug/app-debug.apk
           fail_on_unmatched_files: true
